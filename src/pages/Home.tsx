@@ -1,19 +1,50 @@
 // ============================================================
 // Home 首页
 // 设计风格: 日式水彩插画清新风
-// 布局: 大英雄区 + 五大模块卡片 + 使用说明
+// 布局: 大英雄区 + 每日推荐 + 成就展示 + 五大模块卡片 + 使用说明
 // ============================================================
 import { useLocation } from 'wouter';
 import { modules } from '@/lib/content';
 import { NavBar } from '@/components/NavBar';
 import { useProgress } from '@/contexts/ProgressContext';
-import { Sparkles, Clock, Star, Trophy } from 'lucide-react';
+import { DailyRecommendation } from '@/components/DailyRecommendation';
+import { AchievementBadge } from '@/components/AchievementBadge';
+import { ACHIEVEMENTS } from '@/lib/achievements';
+import { Sparkles, Clock, Star, Trophy, BarChart3 } from 'lucide-react';
 
 const HERO_IMAGE = 'https://d2xsxph8kpxj0f.cloudfront.net/309915135634342277/KJ84yzxw4zngwpBj9v7XJJ/hero-banner-Uen7byKyNUKUM7rGr63WMY.webp';
 
 export default function Home() {
   const [, navigate] = useLocation();
   const { progress } = useProgress();
+
+  // 转换进度数据为学习统计
+  const learningProgress = {
+    'colors-shapes': progress.modules['colors-shapes']?.stars || 0,
+    'numbers': progress.modules['numbers']?.stars || 0,
+    'words-songs': progress.modules['words-songs']?.stars || 0,
+    'nature': progress.modules['nature']?.stars || 0,
+    'music': progress.modules['music']?.stars || 0,
+  };
+
+  // 生成成就进度
+  const achievementProgress = ACHIEVEMENTS.map((achievement) => ({
+    id: achievement.id,
+    unlocked: progress.totalStars >= 10, // 简化逻辑：获得10个星星就解锁成就
+    progress: 0,
+  }));
+
+  const stats = {
+    colors_completed: progress.modules['colors-shapes']?.stars || 0,
+    shapes_completed: progress.modules['colors-shapes']?.stars || 0,
+    numbers_completed: progress.modules['numbers']?.stars || 0,
+    characters_completed: progress.modules['colors-shapes']?.stars || 0,
+    animals_completed: progress.modules['nature']?.stars || 0,
+    songs_completed: progress.modules['words-songs']?.stars || 0,
+    rhythms_completed: progress.modules['music']?.stars || 0,
+    rhythms_total: 4,
+    total_stars: progress.totalStars,
+  };
 
   return (
     <div className="min-h-screen watercolor-bg" style={{ background: 'oklch(0.985 0.008 85)' }}>
@@ -80,13 +111,20 @@ export default function Home() {
               </div>
             )}
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => navigate('/colors-shapes')}
                 className="bounce-btn px-5 py-2.5 rounded-2xl font-body font-bold text-white text-sm shadow-md transition-all"
                 style={{ background: 'oklch(0.68 0.18 40)' }}
               >
                 开始探索 ✨
+              </button>
+              <button
+                onClick={() => navigate('/stats')}
+                className="bounce-btn px-5 py-2.5 rounded-2xl font-body font-bold text-sm shadow-md transition-all"
+                style={{ background: 'rgba(255,255,255,0.7)', color: 'oklch(0.68 0.18 40)', border: '2px solid oklch(0.68 0.18 40)' }}
+              >
+                📊 学习统计
               </button>
               <div className="flex items-center gap-1 text-xs text-amber-600 font-body">
                 <Clock className="w-3.5 h-3.5" />
@@ -113,6 +151,67 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 每日推荐 */}
+      <section className="container py-4">
+        <DailyRecommendation
+          learningProgress={learningProgress}
+          onStartLesson={(lessonId) => {
+            const lessonMap: Record<string, string> = {
+              'colors-basic': '/colors-shapes',
+              'shapes-basic': '/colors-shapes',
+              'chinese-chars': '/colors-shapes',
+              'alphabet-abc': '/colors-shapes',
+              'numbers-count': '/numbers',
+              'counting-game': '/numbers',
+              'number-quiz': '/numbers',
+              'songs-twinkle': '/words-songs',
+              'songs-wheels': '/words-songs',
+              'vocabulary-body': '/words-songs',
+              'animals-sounds': '/nature',
+              'foods-taste': '/nature',
+              'vehicles-transport': '/nature',
+              'rhythm-clap': '/music',
+              'dance-moves': '/music',
+              'finger-play': '/music',
+            };
+            const path = lessonMap[lessonId] || '/';
+            navigate(path);
+          }}
+        />
+      </section>
+
+      {/* 成就徽章 */}
+      <section className="container py-4">
+        <AchievementBadge achievements={achievementProgress} stats={stats} />
+      </section>
+
+      {/* 学习统计提示 */}
+      {progress.totalStars > 0 && (
+        <section className="container py-3">
+          <div
+            className="rounded-2xl p-4 border flex items-center justify-between"
+            style={{ background: 'oklch(0.95 0.02 40 / 0.3)', borderColor: 'oklch(0.68 0.18 40 / 0.2)' }}
+          >
+            <div className="flex items-center gap-3">
+              <BarChart3 className="w-5 h-5" style={{ color: 'oklch(0.68 0.18 40)' }} />
+              <div>
+                <p className="font-body font-bold text-sm" style={{ color: 'oklch(0.35 0.06 55)' }}>
+                  宝宝学习进度更新了！
+                </p>
+                <p className="font-body text-xs text-gray-500">点击查看详细的学习统计和成就</p>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate('/stats')}
+              className="bounce-btn px-3 py-1.5 rounded-lg font-body font-bold text-white text-xs"
+              style={{ background: 'oklch(0.68 0.18 40)' }}
+            >
+              查看
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 模块卡片区 */}
       <section className="container py-4">
@@ -274,7 +373,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 每日推荐 */}
+      {/* 每日早教贴士 */}
       <section className="container pb-6">
         <div
           className="rounded-3xl p-5 flex items-center gap-4"

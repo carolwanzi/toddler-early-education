@@ -146,6 +146,7 @@ export default function Numbers() {
               className="rounded-3xl p-8 text-center mb-4 shadow-sm border"
               style={{ background: '#FFFBEB', borderColor: '#FFD93D30' }}
             >
+              {/* 大数字 */}
               <div
                 className="font-number font-bold mb-2"
                 style={{ fontSize: '8rem', lineHeight: 1, color: '#D4A017' }}
@@ -159,6 +160,7 @@ export default function Numbers() {
                 {currentNum.en}
               </div>
 
+              {/* 星星数量展示 */}
               <div className="flex flex-wrap justify-center gap-2 max-w-xs mx-auto">
                 {currentNum.items.map((item, i) => (
                   <span
@@ -175,6 +177,7 @@ export default function Numbers() {
               </p>
             </div>
 
+            {/* 数字选择器 */}
             <div className="grid grid-cols-5 gap-2">
               {numbers.map((n, i) => (
                 <button
@@ -216,6 +219,7 @@ export default function Numbers() {
               <p className="font-body text-amber-500">
                 已点: {countClicked.length} / {countTarget}
               </p>
+              {/* 进度条 */}
               <div className="w-full h-3 rounded-full mt-2 overflow-hidden" style={{ background: '#FFD93D30' }}>
                 <div
                   className="h-full rounded-full transition-all duration-300"
@@ -281,6 +285,7 @@ export default function Numbers() {
               数一数，有几个？
             </h2>
 
+            {/* 星星展示区 */}
             <div
               className="rounded-3xl p-6 mb-6 text-center border"
               style={{ background: '#FFFBEB', borderColor: '#FFD93D30' }}
@@ -294,6 +299,7 @@ export default function Numbers() {
               </div>
             </div>
 
+            {/* 选项 */}
             <div className="grid grid-cols-2 gap-3">
               {quiz.options.map((opt) => (
                 <button

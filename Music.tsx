@@ -7,6 +7,13 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { NavBar } from '@/components/NavBar';
 import { ParentGuide } from '@/components/ParentGuide';
 import { StarCelebration, useStarCelebration } from '@/components/StarCelebration';
+import {
+  playDrumBeat,
+  playClap,
+  playTone,
+  playSuccessSound,
+  resumeAudioContext,
+} from '@/lib/audioSynthesizer';
 
 type Tab = 'rhythm' | 'dance' | 'instruments' | 'fingers';
 
@@ -90,10 +97,21 @@ export default function Music() {
   // 节奏播放
   useEffect(() => {
     if (isRhythmPlaying) {
+      resumeAudioContext();
       let beat = 0;
       const interval = 60000 / currentRhythm.bpm / 1;
       intervalRef.current = setInterval(() => {
-        setCurrentBeat(beat % currentRhythm.pattern.length);
+        const beatIndex = beat % currentRhythm.pattern.length;
+        setCurrentBeat(beatIndex);
+        
+        // 播放对应的音效
+        const sound = currentRhythm.pattern[beatIndex];
+        if (sound === '👏') {
+          playClap(0.35);
+        } else if (sound === '🦶') {
+          playDrumBeat(0.4);
+        }
+        
         beat++;
       }, interval);
     } else {
@@ -117,12 +135,14 @@ export default function Music() {
   }, [celebrate]);
 
   const handleDanceClick = useCallback((id: string) => {
+    resumeAudioContext();
     setActiveDance(id);
     celebrate();
     setTimeout(() => setActiveDance(null), 1500);
   }, [celebrate]);
 
   const handleInstrumentClick = useCallback((id: string) => {
+    resumeAudioContext();
     setActiveInstrument(id);
     setTimeout(() => setActiveInstrument(null), 800);
   }, []);

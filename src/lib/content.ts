@@ -1,102 +1,43 @@
 // ============================================================
-// content.ts — 所有课程内容数据
+// content.ts — 全部教学数据
+// 设计风格: 日式水彩插画清新风
 // ============================================================
 
 // ============================================================
-// 颜色数据
+// 接口定义
 // ============================================================
 export interface ColorItem {
   id: string;
   zh: string;
   en: string;
   hex: string;
-  example_zh: string;
-  example_en: string;
+  emoji: string;
 }
 
-export const colors: ColorItem[] = [
-  { id: 'red', zh: '红色', en: 'Red', hex: '#FF6B6B', example_zh: '苹果是红色的 🍎', example_en: 'Apple is red' },
-  { id: 'blue', zh: '蓝色', en: 'Blue', hex: '#6BCFFF', example_zh: '天空是蓝色的 🌤️', example_en: 'Sky is blue' },
-  { id: 'yellow', zh: '黄色', en: 'Yellow', hex: '#FFD93D', example_zh: '香蕉是黄色的 🍌', example_en: 'Banana is yellow' },
-  { id: 'green', zh: '绿色', en: 'Green', hex: '#6BCB77', example_zh: '树叶是绿色的 🍃', example_en: 'Leaves are green' },
-  { id: 'orange', zh: '橙色', en: 'Orange', hex: '#FF9A3C', example_zh: '橙子是橙色的 🍊', example_en: 'Orange is orange' },
-  { id: 'purple', zh: '紫色', en: 'Purple', hex: '#C77DFF', example_zh: '葡萄是紫色的 🍇', example_en: 'Grapes are purple' },
-  { id: 'pink', zh: '粉色', en: 'Pink', hex: '#FF8FAB', example_zh: '花朵是粉色的 🌸', example_en: 'Flowers are pink' },
-  { id: 'white', zh: '白色', en: 'White', hex: '#FFFFFF', example_zh: '云朵是白色的 ☁️', example_en: 'Clouds are white' },
-];
-
-// ============================================================
-// 形状数据
-// ============================================================
 export interface ShapeItem {
   id: string;
   zh: string;
   en: string;
-  example_zh: string;
-  example_en: string;
-}
-
-export const shapes: ShapeItem[] = [
-  { id: 'circle', zh: '圆形', en: 'Circle', example_zh: '太阳是圆形的 ☀️', example_en: 'Sun is a circle' },
-  { id: 'square', zh: '正方形', en: 'Square', example_zh: '窗户是正方形的 🪟', example_en: 'Window is a square' },
-  { id: 'triangle', zh: '三角形', en: 'Triangle', example_zh: '屋顶是三角形的 🏠', example_en: 'Roof is a triangle' },
-  { id: 'rectangle', zh: '长方形', en: 'Rectangle', example_zh: '门是长方形的 🚪', example_en: 'Door is a rectangle' },
-  { id: 'star', zh: '星形', en: 'Star', example_zh: '星星是星形的 ⭐', example_en: 'Star shape' },
-  { id: 'heart', zh: '心形', en: 'Heart', example_zh: '爱心是心形的 ❤️', example_en: 'Heart shape' },
-];
-
-// ============================================================
-// 汉字启蒙数据
-// ============================================================
-export interface CharacterItem {
-  zh: string;
-  pinyin: string;
-  en: string;
   emoji: string;
-  example_zh: string;
-  example_en: string;
-  stroke_count: number;
+  sides?: number;
 }
 
-export const characters: CharacterItem[] = [
-  { zh: '人', pinyin: 'rén', en: 'Person', emoji: '🧑', example_zh: '我是一个人', example_en: 'I am a person', stroke_count: 2 },
-  { zh: '大', pinyin: 'dà', en: 'Big', emoji: '🐘', example_zh: '大象很大', example_en: 'Elephant is big', stroke_count: 3 },
-  { zh: '小', pinyin: 'xiǎo', en: 'Small', emoji: '🐜', example_zh: '蚂蚁很小', example_en: 'Ant is small', stroke_count: 3 },
-  { zh: '山', pinyin: 'shān', en: 'Mountain', emoji: '⛰️', example_zh: '山很高', example_en: 'Mountain is tall', stroke_count: 3 },
-  { zh: '水', pinyin: 'shuǐ', en: 'Water', emoji: '💧', example_zh: '喝水很重要', example_en: 'Drinking water is important', stroke_count: 4 },
-  { zh: '火', pinyin: 'huǒ', en: 'Fire', emoji: '🔥', example_zh: '火很热', example_en: 'Fire is hot', stroke_count: 4 },
-  { zh: '日', pinyin: 'rì', en: 'Sun/Day', emoji: '☀️', example_zh: '太阳出来了', example_en: 'The sun is out', stroke_count: 4 },
-  { zh: '月', pinyin: 'yuè', en: 'Moon', emoji: '🌙', example_zh: '月亮弯弯', example_en: 'The moon is curved', stroke_count: 4 },
-  { zh: '口', pinyin: 'kǒu', en: 'Mouth', emoji: '👄', example_zh: '张开嘴巴', example_en: 'Open your mouth', stroke_count: 3 },
-  { zh: '手', pinyin: 'shǒu', en: 'Hand', emoji: '🤲', example_zh: '拍拍手', example_en: 'Clap your hands', stroke_count: 4 },
-];
+export interface CharacterItem {
+  id: string;
+  char: string;
+  pinyin: string;
+  meaning: string;
+  emoji: string;
+}
 
-// ============================================================
-// 数字数据 (1-10)
-// ============================================================
 export interface NumberItem {
   id: number;
   zh: string;
   en: string;
-  items: string[];
+  emoji: string;
+  fingers: string;
 }
 
-export const numbers: NumberItem[] = [
-  { id: 1, zh: '一', en: 'One', items: ['⭐'] },
-  { id: 2, zh: '二', en: 'Two', items: ['⭐', '⭐'] },
-  { id: 3, zh: '三', en: 'Three', items: ['⭐', '⭐', '⭐'] },
-  { id: 4, zh: '四', en: 'Four', items: ['⭐', '⭐', '⭐', '⭐'] },
-  { id: 5, zh: '五', en: 'Five', items: ['⭐', '⭐', '⭐', '⭐', '⭐'] },
-  { id: 6, zh: '六', en: 'Six', items: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐'] },
-  { id: 7, zh: '七', en: 'Seven', items: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐'] },
-  { id: 8, zh: '八', en: 'Eight', items: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐'] },
-  { id: 9, zh: '九', en: 'Nine', items: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐'] },
-  { id: 10, zh: '十', en: 'Ten', items: ['⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐', '⭐'] },
-];
-
-// ============================================================
-// 动物数据
-// ============================================================
 export interface AnimalItem {
   id: string;
   zh: string;
@@ -104,69 +45,26 @@ export interface AnimalItem {
   emoji: string;
   sound_zh: string;
   sound_en: string;
-  fun_fact_zh: string;
+  habitat: string;
 }
 
-export const animals: AnimalItem[] = [
-  { id: 'cat', zh: '猫', en: 'Cat', emoji: '🐱', sound_zh: '喵喵', sound_en: 'Meow', fun_fact_zh: '猫咪喜欢抓老鼠' },
-  { id: 'dog', zh: '狗', en: 'Dog', emoji: '🐶', sound_zh: '汪汪', sound_en: 'Woof', fun_fact_zh: '狗狗是人类的好朋友' },
-  { id: 'cow', zh: '牛', en: 'Cow', emoji: '🐮', sound_zh: '哞哞', sound_en: 'Moo', fun_fact_zh: '牛给我们提供牛奶' },
-  { id: 'duck', zh: '鸭', en: 'Duck', emoji: '🦆', sound_zh: '嘎嘎', sound_en: 'Quack', fun_fact_zh: '鸭子喜欢在水里游泳' },
-  { id: 'bird', zh: '鸟', en: 'Bird', emoji: '🐦', sound_zh: '叽叽', sound_en: 'Tweet', fun_fact_zh: '鸟儿在天上飞' },
-  { id: 'pig', zh: '猪', en: 'Pig', emoji: '🐷', sound_zh: '哼哼', sound_en: 'Oink', fun_fact_zh: '小猪爱在泥里打滚' },
-  { id: 'frog', zh: '青蛙', en: 'Frog', emoji: '🐸', sound_zh: '呱呱', sound_en: 'Ribbit', fun_fact_zh: '青蛙会捉害虫' },
-  { id: 'lion', zh: '狮子', en: 'Lion', emoji: '🦁', sound_zh: '吼吼', sound_en: 'Roar', fun_fact_zh: '狮子是草原之王' },
-];
-
-// ============================================================
-// 食物数据
-// ============================================================
 export interface FoodItem {
   id: string;
   zh: string;
   en: string;
   emoji: string;
-  color_zh: string;
-  color_en: string;
-  taste_zh: string;
+  taste: string;
+  color: string;
 }
 
-export const foods: FoodItem[] = [
-  { id: 'apple', zh: '苹果', en: 'Apple', emoji: '🍎', color_zh: '红色', color_en: 'Red', taste_zh: '甜甜的，脆脆的' },
-  { id: 'banana', zh: '香蕉', en: 'Banana', emoji: '🍌', color_zh: '黄色', color_en: 'Yellow', taste_zh: '软软的，甜甜的' },
-  { id: 'watermelon', zh: '西瓜', en: 'Watermelon', emoji: '🍉', color_zh: '绿色', color_en: 'Green', taste_zh: '甜甜的，多汁的' },
-  { id: 'grape', zh: '葡萄', en: 'Grape', emoji: '🍇', color_zh: '紫色', color_en: 'Purple', taste_zh: '酸酸甜甜的' },
-  { id: 'carrot', zh: '胡萝卜', en: 'Carrot', emoji: '🥕', color_zh: '橙色', color_en: 'Orange', taste_zh: '脆脆的，甜甜的' },
-  { id: 'rice', zh: '米饭', en: 'Rice', emoji: '🍚', color_zh: '白色', color_en: 'White', taste_zh: '软软的，香香的' },
-  { id: 'bread', zh: '面包', en: 'Bread', emoji: '🍞', color_zh: '棕色', color_en: 'Brown', taste_zh: '松软的，香香的' },
-  { id: 'milk', zh: '牛奶', en: 'Milk', emoji: '🥛', color_zh: '白色', color_en: 'White', taste_zh: '香香的，甜甜的' },
-];
-
-// ============================================================
-// 交通工具数据
-// ============================================================
 export interface VehicleItem {
   id: string;
   zh: string;
   en: string;
   emoji: string;
-  sound_zh: string;
-  sound_en: string;
-  use_zh: string;
+  sound: string;
 }
 
-export const vehicles: VehicleItem[] = [
-  { id: 'car', zh: '汽车', en: 'Car', emoji: '🚗', sound_zh: '嘟嘟', sound_en: 'Beep', use_zh: '汽车在马路上跑' },
-  { id: 'bus', zh: '公交车', en: 'Bus', emoji: '🚌', sound_zh: '嘀嘀', sound_en: 'Honk', use_zh: '公交车送大家上班' },
-  { id: 'train', zh: '火车', en: 'Train', emoji: '🚂', sound_zh: '呜呜', sound_en: 'Choo choo', use_zh: '火车在铁轨上跑' },
-  { id: 'airplane', zh: '飞机', en: 'Airplane', emoji: '✈️', sound_zh: '嗡嗡', sound_en: 'Zoom', use_zh: '飞机在天上飞' },
-  { id: 'boat', zh: '船', en: 'Boat', emoji: '🚢', sound_zh: '呜呜', sound_en: 'Toot', use_zh: '船在水上走' },
-  { id: 'bicycle', zh: '自行车', en: 'Bicycle', emoji: '🚲', sound_zh: '铃铃', sound_en: 'Ring ring', use_zh: '自行车用脚踩' },
-];
-
-// ============================================================
-// 儿歌数据
-// ============================================================
 export interface SongItem {
   id: string;
   title_zh: string;
@@ -178,6 +76,114 @@ export interface SongItem {
   actions: string[];
 }
 
+export interface RhythmItem {
+  id: string;
+  name_zh: string;
+  name_en: string;
+  pattern: string[];
+  emoji: string;
+  bpm: number;
+}
+
+// ============================================================
+// 颜色数据
+// ============================================================
+export const colors: ColorItem[] = [
+  { id: 'red', zh: '红色', en: 'Red', hex: '#FF6B6B', emoji: '🔴' },
+  { id: 'orange', zh: '橙色', en: 'Orange', hex: '#FF9A3C', emoji: '🟠' },
+  { id: 'yellow', zh: '黄色', en: 'Yellow', hex: '#FFD93D', emoji: '🟡' },
+  { id: 'green', zh: '绿色', en: 'Green', hex: '#6BCB77', emoji: '🟢' },
+  { id: 'blue', zh: '蓝色', en: 'Blue', hex: '#6BCFFF', emoji: '🔵' },
+  { id: 'purple', zh: '紫色', en: 'Purple', hex: '#C77DFF', emoji: '🟣' },
+  { id: 'pink', zh: '粉色', en: 'Pink', hex: '#FF9CB5', emoji: '💗' },
+  { id: 'brown', zh: '棕色', en: 'Brown', hex: '#B07D62', emoji: '🟤' },
+];
+
+// ============================================================
+// 形状数据
+// ============================================================
+export const shapes: ShapeItem[] = [
+  { id: 'circle', zh: '圆形', en: 'Circle', emoji: '⭕', sides: 0 },
+  { id: 'square', zh: '正方形', en: 'Square', emoji: '⬜', sides: 4 },
+  { id: 'triangle', zh: '三角形', en: 'Triangle', emoji: '🔺', sides: 3 },
+  { id: 'rectangle', zh: '长方形', en: 'Rectangle', emoji: '🟦', sides: 4 },
+  { id: 'star', zh: '星形', en: 'Star', emoji: '⭐', sides: 5 },
+  { id: 'heart', zh: '心形', en: 'Heart', emoji: '❤️' },
+];
+
+// ============================================================
+// 汉字数据
+// ============================================================
+export const characters: CharacterItem[] = [
+  { id: 'ma', char: '妈', pinyin: 'mā', meaning: '妈妈', emoji: '👩' },
+  { id: 'ba', char: '爸', pinyin: 'bà', meaning: '爸爸', emoji: '👨' },
+  { id: 'wo', char: '我', pinyin: 'wǒ', meaning: '自己', emoji: '🙋' },
+  { id: 'ni', char: '你', pinyin: 'nǐ', meaning: '你', emoji: '👉' },
+  { id: 'da', char: '大', pinyin: 'dà', meaning: '大的', emoji: '📏' },
+  { id: 'xiao', char: '小', pinyin: 'xiǎo', meaning: '小的', emoji: '👌' },
+  { id: 'hao', char: '好', pinyin: 'hǎo', meaning: '好的', emoji: '👍' },
+  { id: 'jia', char: '家', pinyin: 'jiā', meaning: '家', emoji: '🏠' },
+];
+
+// ============================================================
+// 数字数据
+// ============================================================
+export const numbers: NumberItem[] = [
+  { id: 1, zh: '一', en: 'One', emoji: '1️⃣', fingers: '☝️' },
+  { id: 2, zh: '二', en: 'Two', emoji: '2️⃣', fingers: '✌️' },
+  { id: 3, zh: '三', en: 'Three', emoji: '3️⃣', fingers: '🤟' },
+  { id: 4, zh: '四', en: 'Four', emoji: '4️⃣', fingers: '🖐️' },
+  { id: 5, zh: '五', en: 'Five', emoji: '5️⃣', fingers: '🖐️' },
+  { id: 6, zh: '六', en: 'Six', emoji: '6️⃣', fingers: '🤙' },
+  { id: 7, zh: '七', en: 'Seven', emoji: '7️⃣', fingers: '🤞' },
+  { id: 8, zh: '八', en: 'Eight', emoji: '8️⃣', fingers: '🤘' },
+  { id: 9, zh: '九', en: 'Nine', emoji: '9️⃣', fingers: '👌' },
+  { id: 10, zh: '十', en: 'Ten', emoji: '🔟', fingers: '👐' },
+];
+
+// ============================================================
+// 动物数据
+// ============================================================
+export const animals: AnimalItem[] = [
+  { id: 'cat', zh: '猫咪', en: 'Cat', emoji: '🐱', sound_zh: '喵~', sound_en: 'Meow', habitat: '家' },
+  { id: 'dog', zh: '小狗', en: 'Dog', emoji: '🐶', sound_zh: '汪!', sound_en: 'Woof', habitat: '家' },
+  { id: 'rabbit', zh: '兔子', en: 'Rabbit', emoji: '🐰', sound_zh: '吱~', sound_en: 'Squeak', habitat: '草地' },
+  { id: 'duck', zh: '鸭子', en: 'Duck', emoji: '🦆', sound_zh: '嘎嘎', sound_en: 'Quack', habitat: '池塘' },
+  { id: 'elephant', zh: '大象', en: 'Elephant', emoji: '🐘', sound_zh: '嗷~', sound_en: 'Trumpet', habitat: '草原' },
+  { id: 'lion', zh: '狮子', en: 'Lion', emoji: '🦁', sound_zh: '吼!', sound_en: 'Roar', habitat: '草原' },
+  { id: 'panda', zh: '熊猫', en: 'Panda', emoji: '🐼', sound_zh: '嗯~', sound_en: 'Bleat', habitat: '竹林' },
+  { id: 'penguin', zh: '企鹅', en: 'Penguin', emoji: '🐧', sound_zh: '嘎~', sound_en: 'Honk', habitat: '冰川' },
+];
+
+// ============================================================
+// 食物数据
+// ============================================================
+export const foods: FoodItem[] = [
+  { id: 'apple', zh: '苹果', en: 'Apple', emoji: '🍎', taste: '甜甜的', color: '红色' },
+  { id: 'banana', zh: '香蕉', en: 'Banana', emoji: '🍌', taste: '软软甜甜', color: '黄色' },
+  { id: 'watermelon', zh: '西瓜', en: 'Watermelon', emoji: '🍉', taste: '甜甜的', color: '绿色' },
+  { id: 'grape', zh: '葡萄', en: 'Grape', emoji: '🍇', taste: '酸酸甜甜', color: '紫色' },
+  { id: 'bread', zh: '面包', en: 'Bread', emoji: '🍞', taste: '软软的', color: '棕色' },
+  { id: 'milk', zh: '牛奶', en: 'Milk', emoji: '🥛', taste: '香香的', color: '白色' },
+  { id: 'rice', zh: '米饭', en: 'Rice', emoji: '🍚', taste: '香香的', color: '白色' },
+  { id: 'egg', zh: '鸡蛋', en: 'Egg', emoji: '🥚', taste: '香香的', color: '白色' },
+];
+
+// ============================================================
+// 交通工具数据
+// ============================================================
+export const vehicles: VehicleItem[] = [
+  { id: 'car', zh: '汽车', en: 'Car', emoji: '🚗', sound: '嘀嘀~' },
+  { id: 'bus', zh: '公交车', en: 'Bus', emoji: '🚌', sound: '嘟嘟~' },
+  { id: 'train', zh: '火车', en: 'Train', emoji: '🚂', sound: '呜呜~' },
+  { id: 'airplane', zh: '飞机', en: 'Airplane', emoji: '✈️', sound: '嗖~' },
+  { id: 'bicycle', zh: '自行车', en: 'Bicycle', emoji: '🚲', sound: '铃铃~' },
+  { id: 'boat', zh: '小船', en: 'Boat', emoji: '⛵', sound: '呜~' },
+];
+
+// ============================================================
+// 儿歌数据
+// ============================================================
 export const songs: SongItem[] = [
   {
     id: 'twinkle',
@@ -212,11 +218,11 @@ export const songs: SongItem[] = [
   {
     id: 'if_happy',
     title_zh: '如果感到幸福',
-    title_en: "If You're Happy",
+    title_en: 'If You\'re Happy',
     emoji: '😊',
     tempo: 'medium',
     lyrics_zh: ['如果感到幸福你就拍拍手，', '如果感到幸福你就拍拍手，', '如果感到幸福，大家一起做，', '如果感到幸福你就拍拍手！'],
-    lyrics_en: ["If you're happy and you know it, clap your hands!", "If you're happy and you know it, clap your hands!", "If you're happy and you know it,", "Then your face will surely show it,", "If you're happy and you know it, clap your hands!"],
+    lyrics_en: ['If you\'re happy and you know it, clap your hands!', 'If you\'re happy and you know it, clap your hands!', 'If you\'re happy and you know it,', 'Then your face will surely show it,', 'If you\'re happy and you know it, clap your hands!'],
     actions: ['拍手两下', '拍手两下', '跺脚', '摸脸', '拍手两下'],
   },
 ];
@@ -224,15 +230,6 @@ export const songs: SongItem[] = [
 // ============================================================
 // 节奏律动数据
 // ============================================================
-export interface RhythmItem {
-  id: string;
-  name_zh: string;
-  name_en: string;
-  pattern: string[];
-  emoji: string;
-  bpm: number;
-}
-
 export const rhythms: RhythmItem[] = [
   { id: 'clap', name_zh: '拍手节奏', name_en: 'Clap Rhythm', pattern: ['👏', '👏', '⏸️', '👏'], emoji: '👏', bpm: 60 },
   { id: 'stomp', name_zh: '跺脚节奏', name_en: 'Stomp Rhythm', pattern: ['🦶', '⏸️', '🦶', '🦶'], emoji: '🦶', bpm: 60 },

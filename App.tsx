@@ -15,6 +15,7 @@ import Numbers from "./pages/Numbers";
 import WordsSongs from "./pages/WordsSongs";
 import Nature from "./pages/Nature";
 import Music from "./pages/Music";
+import LearningStats from "./pages/LearningStats";
 
 function Router() {
   return (
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/words-songs" component={WordsSongs} />
       <Route path="/nature" component={Nature} />
       <Route path="/music" component={Music} />
+      <Route path="/stats" component={LearningStats} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

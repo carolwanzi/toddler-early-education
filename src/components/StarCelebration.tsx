@@ -4,7 +4,7 @@
 // ============================================================
 import { useEffect, useState } from 'react';
 
-interface StarItem {
+interface Star {
   id: number;
   x: number;
   y: number;
@@ -22,12 +22,12 @@ interface StarCelebrationProps {
 const EMOJIS = ['⭐', '🌟', '✨', '💫', '🎉', '🎊', '🌈', '🎈'];
 
 export function StarCelebration({ active, onComplete }: StarCelebrationProps) {
-  const [stars, setStars] = useState<StarItem[]>([]);
+  const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
     if (!active) return;
 
-    const newStars: StarItem[] = Array.from({ length: 16 }, (_, i) => ({
+    const newStars: Star[] = Array.from({ length: 16 }, (_, i) => ({
       id: i,
       x: 30 + Math.random() * 40,
       y: 30 + Math.random() * 40,

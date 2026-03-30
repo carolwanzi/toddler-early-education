@@ -8,6 +8,17 @@ import { NavBar } from '@/components/NavBar';
 import { ParentGuide } from '@/components/ParentGuide';
 import { StarCelebration, useStarCelebration } from '@/components/StarCelebration';
 import { animals, foods, vehicles } from '@/lib/content';
+import {
+  playCatSound,
+  playDogSound,
+  playRabbitSound,
+  playDuckSound,
+  playElephantSound,
+  playLionSound,
+  playPandaSound,
+  playPenguinSound,
+  resumeAudioContext,
+} from '@/lib/audioSynthesizer';
 
 type Tab = 'animals' | 'foods' | 'vehicles';
 
@@ -26,18 +37,38 @@ export default function Nature() {
   const { celebrating, celebrate, onComplete } = useStarCelebration();
 
   const handleAnimalClick = useCallback((id: string) => {
+    resumeAudioContext();
     setSelectedAnimal(id);
     setShowSound(id);
     celebrate();
+    
+    // 播放对应的动物叫声
+    const soundMap: { [key: string]: () => void } = {
+      cat: playCatSound,
+      dog: playDogSound,
+      rabbit: playRabbitSound,
+      duck: playDuckSound,
+      elephant: playElephantSound,
+      lion: playLionSound,
+      panda: playPandaSound,
+      penguin: playPenguinSound,
+    };
+    
+    if (soundMap[id]) {
+      soundMap[id]();
+    }
+    
     setTimeout(() => setShowSound(null), 2000);
   }, [celebrate]);
 
   const handleFoodClick = useCallback((id: string) => {
+    resumeAudioContext();
     setSelectedFood(id);
     celebrate();
   }, [celebrate]);
 
   const handleVehicleClick = useCallback((id: string) => {
+    resumeAudioContext();
     setSelectedVehicle(id);
     setShowSound(id);
     celebrate();
