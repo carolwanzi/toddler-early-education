@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   DESIGN SYSTEM: 日式水彩插画清新风
+   主色: 珊瑚橙 | 辅色: 薄荷绿/天空蓝/向日葵黄/薰衣草紫
+   字体: Fredoka One (英文标题) + Nunito (正文) + Baloo 2 (数字)
+   背景: 米白暖调，水彩晕染质感
+   ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 主色调：珊瑚橙 */
+  --primary: oklch(0.68 0.18 40);
+  --primary-foreground: oklch(1 0 0);
+  /* 背景：米白暖调 */
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.28 0.03 55);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.03 55);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.03 55);
+  --secondary: oklch(0.95 0.015 85);
+  --secondary-foreground: oklch(0.4 0.03 55);
+  --muted: oklch(0.96 0.01 85);
+  --muted-foreground: oklch(0.58 0.02 55);
+  --accent: oklch(0.94 0.02 85);
+  --accent-foreground: oklch(0.28 0.03 55);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.90 0.015 85);
+  --input: oklch(0.90 0.015 85);
+  --ring: oklch(0.68 0.18 40);
+  --radius: 1rem;
+  --sidebar: oklch(0.985 0.008 85);
+  --sidebar-foreground: oklch(0.28 0.03 55);
+  --sidebar-primary: oklch(0.68 0.18 40);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.02 85);
+  --sidebar-accent-foreground: oklch(0.28 0.03 55);
+  --sidebar-border: oklch(0.90 0.015 85);
+  --sidebar-ring: oklch(0.68 0.18 40);
+  --chart-1: oklch(0.68 0.18 40);
+  --chart-2: oklch(0.78 0.14 155);
+  --chart-3: oklch(0.72 0.12 230);
+  --chart-4: oklch(0.85 0.16 90);
+  --chart-5: oklch(0.76 0.12 300);
+
+  /* 模块主题色 */
+  --color-blue-module: oklch(0.72 0.12 230);
+  --color-yellow-module: oklch(0.85 0.16 90);
+  --color-purple-module: oklch(0.76 0.12 300);
+  --color-green-module: oklch(0.78 0.14 155);
+  --color-coral-module: oklch(0.68 0.18 40);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* 水彩晕染背景装饰 */
+  .watercolor-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  .watercolor-bg::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 40%;
+    height: 60%;
+    background: radial-gradient(ellipse, oklch(0.85 0.16 90 / 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .watercolor-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 35%;
+    height: 50%;
+    background: radial-gradient(ellipse, oklch(0.72 0.12 230 / 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* 模块卡片悬停效果 */
+  .module-card {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+  .module-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px -8px oklch(0.28 0.03 55 / 0.15);
+  }
+  .module-card:active {
+    transform: scale(0.97);
+  }
+
+  /* 宝宝点击按钮弹跳效果 */
+  .bounce-btn {
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .bounce-btn:active {
+    transform: scale(0.9);
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .bounce-btn {
+      transition: transform 0.1s ease;
+    }
+  }
+
+  /* 家长引导卡片 */
+  .parent-guide {
+    background: linear-gradient(135deg, oklch(0.96 0.04 85), oklch(0.98 0.02 85));
+    border-left: 4px solid oklch(0.68 0.18 40);
+    border-radius: 1rem;
+  }
+
+  /* 成功动画 */
+  @keyframes celebrate {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3) rotate(5deg); }
+    60% { transform: scale(1.1) rotate(-3deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .celebrate {
+    animation: celebrate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* 摇摆动画（错误提示） */
+  @keyframes wobble {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px) rotate(-3deg); }
+    40% { transform: translateX(8px) rotate(3deg); }
+    60% { transform: translateX(-5px) rotate(-2deg); }
+    80% { transform: translateX(5px) rotate(2deg); }
+  }
+  .wobble {
+    animation: wobble 0.5s ease;
+  }
+
+  /* 星星飞散动画 */
+  @keyframes starFloat {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    50% { opacity: 1; }
+    100% { transform: translate(var(--dx, 0px), -120px) scale(0.2) rotate(360deg); opacity: 0; }
+  }
+
+  /* 数字卡片进入动画 */
+  @keyframes numberPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .number-pop {
+    animation: numberPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* 节奏高亮动画 */
+  @keyframes beatPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+  .beat-pulse {
+    animation: beatPulse 0.3s ease-out;
+  }
+
+  /* 手机端滑动卡片过渡动画 */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .slide-down {
+    animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* 手机端触摸反馈 */
+  @media (hover: none) and (pointer: coarse) {
+    .bounce-btn:active {
+      transform: scale(0.85);
+    }
+    button:active {
+      opacity: 0.8;
+    }
+  }
+
+  /* 手机端禁用长按菜单 */
+  @media (max-width: 768px) {
+    * {
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  }
+
+  /* 卡片出现动画 */
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .card-appear {
+    animation: cardAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* 浮动动画 */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-anim {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* 脉冲光晕 */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.18 40 / 0.4); }
+    50% { box-shadow: 0 0 0 12px oklch(0.68 0.18 40 / 0); }
+  }
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* 页面过渡 */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page-enter {
+    animation: fadeSlideIn 0.4s ease-out forwards;
+  }
+
+  /* 字体系列 */
+  .font-display {
+    font-family: 'Fredoka One', 'Noto Sans SC', cursive;
+  }
+  .font-number {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+  }
+  .font-body {
+    font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+  }
+}
